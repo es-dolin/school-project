@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Арифметика — Тренажёр ВПР</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">← Все темы</a>
+    <h1>Информационная арифметика</h1>
+  </header>
+
+  <main class="dashboard">
+    <aside class="sidebar">
+      <h3>Разделы ВПР</h3>
+      <ul>
+        <li><a href="systems.html">1. Системы счисления</a></li>
+        <li><a href="arifm.html" class="active">2. Арифметика</a></li>
+        <li><a href="logic.html">3. Логика</a></li>
+        <li><a href="algoritm.html">4. Алгоритмы</a></li>
+        <li><a href="python.html">5. Анализ программ</a></li>
+      </ul>
+    </aside>
+
+        <section aria-labelledby="exercise-title">
+      <h2 id="exercise-title">Информационная арифметика</h2>
+
+      <p>
+        <label for="task-type">Вид задания:</label>
+        <select id="task-type">
+          <option value="sentence">1. Объём предложения</option>
+          <option value="vpr_word">2. Вычёркивание слова из списка</option>
+          <option value="units">3. Перевод единиц информации</option>
+        </select>
+      </p>
+
+      <p id="task-text">В одной из кодировок каждый символ кодируется <b>16 битами</b>. Определите размер в <b>байтах</b> предложения из <b>24</b> символов.</p>
+      <p>Решено верно: <span id="score">0</span> из 10</p>
+      <progress id="progress-bar" value="0" max="10"></progress>
+
+      <p>
+        <label for="answer">Твой ответ:</label>
+        <input id="answer" name="answer" type="text" placeholder="Введи ответ">
+      </p>
+
+      <button id="check-btn" type="button">Проверить ответ</button>
+      <button id="next-btn" type="button">Следующий пример</button>
+      <p id="result-text"></p>
+
+            <details>
+        <summary>Полная шпаргалка по объёму информации (ВПР №1)</summary>
+
+        <h4>1. Таблица единиц измерения</h4>
+        <ul>
+          <li><b>1 байт</b> = 8 бит (2³ бит)</li>
+          <li><b>1 Кбайт</b> = 1024 байта (2¹⁰ байт)</li>
+          <li><b>1 Мбайт</b> = 1024 Кбайта (2²⁰ байт)</li>
+          <li><b>1 Гбайт</b> = 1024 Мбайта (2³⁰ байт)</li>
+        </ul>
+
+        <h4>2. Главная формула объёма текста</h4>
+        <p><code>I = K × i</code>, где <b>I</b> — объём сообщения, <b>K</b> — количество символов (включая пробелы и знаки препинания!), <b>i</b> — вес одного символа.</p>
+        <ul>
+          <li>Если 1 символ = 8 бит → это <b>1 байт</b>.</li>
+          <li>Если 1 символ = 16 бит → это <b>2 байта</b>.</li>
+          <li>Если 1 символ = 32 бита → это <b>4 байта</b>.</li>
+        </ul>
+
+        <h4>3. Алгоритм для задачи с вычёркиванием слова (ВПР №1)</h4>
+        <ol>
+          <li>Переведи вес одного символа из бит в <b>байты</b> (раздели на 8).</li>
+          <li>Раздели уменьшение объёма текста (в байтах) на вес одного символа — узнаешь, сколько всего символов удалили.</li>
+          <li><b>Вычти 2 символа</b> (лишнюю запятую и пробел) — получишь точное количество букв в искомом слове.</li>
+        </ol>
+      </details>
+
+    </section>
+
+  </main>
+
+  <script src="js/arifm.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Системы счисления</title>
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+  <header>
+    <a href="index.html">← Все темы</a>
+    <h1>Системы счисления</h1>
+  </header>
+  
+
+      <main class="dashboard">
+    <!-- Левая колонка: меню разделов -->
+    <aside class="sidebar">
+      <h3>Разделы ВПР</h3>
+                <ul>
+        <li><a href="systems.html" class="active">1. Системы счисления</a></li>
+        <li><a href="arifm.html">2. Арифметика</a></li>
+        <li><a href="logic.html">3. Логика</a></li>
+        <li><a href="aigoritm.html">4. Алгоритмы</a></li>
+        <li><a href="python.html" >5. Анализ программ</a></li>
+      </ul>
+    </aside>
+
+    <!-- Правая колонка: карточка с задачей -->
+            <section aria-labelledby="exercise-title">
+      <h2 id="exercise-title">Системы счисления</h2>
+
+      <p>
+        <label for="task-type">Вид задания:</label>
+        <select id="task-type">
+          <option value="convert">1. Перевод между системами</option>
+          <option value="compare">2. Сравнение чисел в разных системах (ВПР)</option>
+        </select>
+      </p>
+
+      <!-- Блок выбора систем счисления (как в ИнфоЛабе) -->
+      <div id="bases-controls" style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 15px;">
+        <div>
+          <label for="from-base">Из какой системы:</label>
+          <select id="from-base">
+            <option value="10" selected>Десятичная (10)</option>
+            <option value="2">Двоичная (2)</option>
+            <option value="8">Восьмеричная (8)</option>
+            <option value="16">Шестнадцатеричная (16)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="to-base">В какую систему:</label>
+          <select id="to-base">
+            <option value="2" selected>Двоичная (2)</option>
+            <option value="8">Восьмеричная (8)</option>
+            <option value="10">Десятичная (10)</option>
+            <option value="16">Шестнадцатеричная (16)</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="task-text">Переведи число <b>13</b> из системы с основанием <b>10</b> в систему с основанием <b>2</b>.</p>
+      <p>Решено верно: <span id="score">0</span> из 10</p>
+      <progress id="progress-bar" value="0" max="10"></progress>
+
+      <p>
+        <label for="answer">Твой ответ:</label>
+        <input id="answer" name="answer" type="text" placeholder="Введи ответ">
+      </p>
+
+      <button id="check-btn" type="button">Проверить ответ</button>
+      <button id="next-btn" type="button">Следующий пример</button>
+      <p id="result-text"></p>
+
+            <details>
+        <summary>Полная шпаргалка по системам счисления</summary>
+        
+        <h4>1. Перевод из 10-й системы в любую (2, 8, 16)</h4>
+        <ol>
+          <li>Делим число уголком на основание новой системы (на 2, 8 или 16) с остатком.</li>
+          <li>Продолжаем делить частное, пока оно не станет меньше основания.</li>
+          <li>Записываем последнее частное и все остатки <b>снизу вверх (справа налево)</b>.</li>
+        </ol>
+
+        <h4>2. Перевод из любой системы в 10-ю</h4>
+        <ol>
+          <li>Расставляем номера разрядов над цифрами числа <b>справа налево, начиная с 0</b>.</li>
+          <li>Умножаем каждую цифру на основание системы в степени её разряда и складываем.<br>
+          <i>Пример:</i> <code>1011₂</code> = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 0 + 2 + 1 = <b>11₁₀</b>.</li>
+        </ol>
+
+        <h4>3. Буквы в 16-й системе и степени двойки</h4>
+        <table>
+          <tr><th>16-я цифра</th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr>
+          <tr><th>Значение</th><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+        </table>
+        <p><b>Полезные степени двойки:</b> 2⁰=1, 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64, 2⁷=128, 2⁸=256.</p>
+      </details>
+
+    </section>
+
+
+  </main>
+
+  </main>
+    <script src="js/systems.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,306 @@
+/* 1. Общие настройки и тёмная IT-палитра */
+* {
+  box-sizing: border-box; /* Чтобы отступы никогда не ломали ширину блоков */
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #131823;      /* Глубокий тёмно-синий фон (Slate) */
+  color: #e2e8f0;                 /* Мягкий светлый текст */
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 2. Шапка с градиентом и акцентной линией */
+header {
+  background: linear-gradient(135deg, #0b1018 0%, #0f172a 100%);
+  padding: 25px 20px;
+  border-bottom: 3px solid #cca000; /* Яркий голубой неон */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+header h1, header p, header a {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+header h1 {
+  margin-top: 5px;
+  margin-bottom: 5px;
+  color: #ffffff;
+}
+
+header p {
+  margin: 0;
+  color: #94a3b8;
+}
+
+header a {
+  color: #cca000;
+  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+/* 3. Основной блок по центру экрана */
+main {
+  max-width: 800px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+/* 4. Карточки с объёмной тенью */
+section, nav {
+  background-color: #1e293b;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* 5. Сетка тем на главной странице (ровно в 2 колонки) */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+nav li a, nav li button {
+  display: block;
+  width: 100%;
+  padding: 18px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: left;
+  border-radius: 8px;
+  border: 1px solid #cca000;
+  background-color: rgba(56, 189, 248, 0.1);
+  color: #cca000;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease; /* Плавная анимация */
+}
+
+nav li a:hover {
+  background-color: #cca000;
+  color: #0f172a;
+  transform: translateY(-2px); /* Лёгкий подъём карточки при наведении */
+  box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+}
+
+nav li button:disabled {
+  border-color: #334155;
+  background-color: #0f172a;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+/* 6. Поля ввода и выбор системы */
+input[type="text"], select {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-family: 'Consolas', monospace; /* Шрифт программиста для цифр */
+  border: 2px solid #334155;
+  border-radius: 8px;
+  margin-left: 8px;
+  outline: none;
+}
+
+input[type="text"]:focus, select:focus {
+  border-color: #cca000;
+}
+
+/* 7. Кнопки на странице тренажёра */
+#check-btn {
+  background-color: #facc15; /* Сочный жёлтый акцент */
+  color: #0f172a;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#check-btn:hover {
+  background-color: #fde047;
+  transform: translateY(-2px);
+}
+
+#next-btn {
+  background-color: #334155;
+  color: #ffffff;
+  border: 1px solid #475569;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: all 0.2s ease;
+}
+
+#next-btn:hover {
+  background-color: #475569;
+}
+
+/* 8. Полоска прогресса, подсказка и подвал */
+progress {
+  width: 100%;
+  height: 12px;
+  margin-bottom: 20px;
+  accent-color: #cca000;
+}
+
+details {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #0f172a;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #94a3b8;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 25px;
+  font-size: 14px;
+}
+/* Делаем рабочую область шире и делим на 2 колонки: 260px слева и всё остальное справа */
+main.dashboard {
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+/* Оформляем левую панель */
+.sidebar {
+  background-color: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+.sidebar h3 {
+  margin-top: 0;
+  color: #cca000;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin-bottom: 8px;
+}
+
+.sidebar a, .sidebar span {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+/* Активный раздел подсвечиваем твоим янтарным цветом */
+.sidebar a.active {
+  background-color: rgba(204, 160, 0, 0.15);
+  color: #cca000;
+  border-left: 3px solid #cca000;
+  font-weight: bold;
+}
+
+/* Неактивные разделы */
+.sidebar span {
+  color: #64748b;
+}
+.sidebar a, .sidebar span {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 15px;
+  color: #cbd5e1; /* <-- Добавь эту строчку, чтобы ссылки стали светлыми */
+}
+
+/* Подсветка при наведении на доступный раздел */
+.sidebar a:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+/* Неактивные разделы оставляем приглушёнными */
+.sidebar span {
+  color: #64748b;
+}
+/* Оформление внутри раскрывающихся памяток */
+details[open] summary {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #334155;
+  color: #cca000;
+}
+
+details h4 {
+  color: #38bdf8;
+  margin: 15px 0 8px 0;
+}
+
+details ul, details ol {
+  margin: 5px 0 12px 0;
+  padding-left: 20px;
+}
+
+details li {
+  margin-bottom: 5px;
+}
+
+details code {
+  background-color: #1e293b;
+  color: #facc15;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Consolas', monospace;
+}
+
+details table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+details th, details td {
+  border: 1px solid #334155;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+details th {
+  background-color: #1e293b;
+  color: #cca000;
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Логика — Тренажёр ВПР</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">← Все темы</a>
+    <h1>Математическая логика</h1>
+  </header>
+
+  <main class="dashboard">
+    <aside class="sidebar">
+      <h3>Разделы ВПР</h3>
+      <ul>
+        <li><a href="systems.html">1. Системы счисления</a></li>
+        <li><a href="arifm.html">2. Арифметика</a></li>
+        <li><a href="logic.html" class="active">3. Логика</a></li>
+        <li><a href="algoritm.html">4. Алгоритмы</a></li>
+        <li><a href="python.html">5. Анализ программ</a></li>
+      </ul>
+    </aside>
+
+    <section aria-labelledby="exercise-title">
+      <h2 id="exercise-title">Логическое высказывание</h2>
+          <section aria-labelledby="exercise-title">
+      <h2 id="exercise-title">Математическая логика</h2>
+
+      <p>
+        <label for="task-type">Вид задания:</label>
+        <select id="task-type">
+          <option value="min_x">1. Наименьшее число X</option>
+          <option value="max_x">2. Наибольшее число X</option>
+          <option value="bool">3. Вычислить выражение</option>
+        </select>
+      </p>
+
+      <p id="task-text">Напиши наименьшее целое число X, для которого истинно высказывание: <b>НЕ (X &lt; 10) И (X чётное)</b>.</p>
+      <p>Решено верно: <span id="score">0</span> из 10</p>
+      <progress id="progress-bar" value="0" max="10"></progress>
+
+      <p>
+        <label for="answer">Твой ответ:</label>
+        <input id="answer" name="answer" type="text" placeholder="Введи ответ">
+      </p>
+
+      <button id="check-btn" type="button">Проверить ответ</button>
+      <button id="next-btn" type="button">Следующий пример</button>
+      <p id="result-text"></p>
+
+            <details>
+        <summary>Полная шпаргалка по логике (ВПР №3)</summary>
+
+        <h4>1. Порядок выполнения операций</h4>
+        <ol>
+          <li>Действия в скобках <code>( ... )</code></li>
+          <li><b>НЕ</b> (инверсия) — меняет значение на противоположное (<code>0 → 1</code>, <code>1 → 0</code>).</li>
+          <li><b>И</b> (конъюнкция, умножение) — истинно (1), только если <b>ОБА</b> условия истинны.</li>
+          <li><b>ИЛИ</b> (дизъюнкция, сложение) — ложно (0), только если <b>ОБА</b> условия ложны.</li>
+        </ol>
+
+        <h4>2. Правила снятия отрицания НЕ со знаков</h4>
+        <table>
+          <tr><th>Было</th><td><code>НЕ (X &lt; 10)</code></td><td><code>НЕ (X &le; 10)</code></td><td><code>НЕ (X &gt; 10)</code></td><td><code>НЕ (X &ge; 10)</code></td></tr>
+          <tr><th>Стало</th><td><code>X &ge; 10</code></td><td><code>X &gt; 10</code></td><td><code>X &le; 10</code></td><td><code>X &lt; 10</code></td></tr>
+        </table>
+        <p><i>Запомни правило:</i> строгий знак при отрицании всегда становится нестрогим, и наоборот!</p>
+
+        <h4>3. Законы де Моргана (если НЕ стоит перед общей скобкой)</h4>
+        <ul>
+          <li><code>НЕ (А И Б)</code> = <code>(НЕ А) ИЛИ (НЕ Б)</code></li>
+          <li><code>НЕ (А ИЛИ Б)</code> = <code>(НЕ А) И (НЕ Б)</code></li>
+        </ul>
+      </details>
+
+
+  </main>
+
+  <script src="js/logic.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алгоритмы — Тренажёр ВПР</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">← Все темы</a>
+    <h1>Исполнители и алгоритмы</h1>
+  </header>
+
+  <main class="dashboard">
+    <aside class="sidebar">
+      <h3>Разделы ВПР</h3>
+      <ul>
+        <li><a href="systems.html">1. Системы счисления</a></li>
+        <li><a href="arifm.html">2. Арифметика</a></li>
+        <li><a href="logic.html">3. Логика</a></li>
+        <li><a href="algoritm.html" class="active">4. Алгоритмы</a></li>
+        <li><a href="python.html">5. Анализ программ</a></li>
+      </ul>
+    </aside>
+
+        <section aria-labelledby="exercise-title">
+      <h2 id="exercise-title">Исполнитель «Вычислитель»</h2>
+
+      <p>
+        <label for="task-type">Вид задания:</label>
+        <select id="task-type">
+          <option value="forward">1. Прямой ход</option>
+          <option value="reverse">2. Обратный ход</option>
+          <option value="find_b">3. Найти неизвестный параметр b</option>
+        </select>
+      </p>
+
+      <p id="commands-desc">У исполнителя две команды, которым присвоены номера:<br>
+      <b>1. Прибавь 1</b><br>
+      <b>2. Умножь на 2</b></p>
+
+      <p id="task-text">Какое число получится из числа <b>3</b> после выполнения программы <b>21121</b>?</p>
+      <p>Решено верно: <span id="score">0</span> из 10</p>
+      <progress id="progress-bar" value="0" max="10"></progress>
+
+      <p>
+        <label for="answer">Твой ответ:</label>
+        <input id="answer" name="answer" type="text" placeholder="Введи ответ">
+      </p>
+
+      <button id="check-btn" type="button">Проверить ответ</button>
+      <button id="next-btn" type="button">Следующий пример</button>
+      <p id="result-text"></p>
+
+            <details>
+        <summary>Полная шпаргалка по исполнителям (ВПР №5)</summary>
+
+        <h4>1. Прямой ход (найти конечное число)</h4>
+        <p>Выполняй команды строго по очереди <b>слева направо</b>, записывая промежуточный результат после каждого шага.</p>
+
+        <h4>2. Обратный ход (составить программу)</h4>
+        <ol>
+          <li>Начинай с <b>конечного числа</b> и двигайся к начальному.</li>
+          <li>Замени команды на обратные: вместо «прибавь 1» делай <b>«вычти 1»</b>, вместо «умножь на 2» делай <b>«раздели на 2»</b>.</li>
+          <li>Делить можно только тогда, когда число делится нацело!</li>
+          <li>Запиши номера выполненных команд <b>в обратном порядке</b> (снизу вверх).</li>
+        </ol>
+
+        <h4>3. Поиск неизвестного параметра b</h4>
+        <p>Подставляй букву <code>b</code> в момент выполнения второй команды и составь уравнение.<br>
+        <i>Пример:</i> из числа <code>3</code> программой <code>1211</code> получили <code>10</code> (1: +1, 2: ×b).<br>
+        Шаг 1 (ком. 1): 3 + 1 = 4.<br>
+        Шаг 2 (ком. 2): 4 · b.<br>
+        Шаги 3–4 (ком. 1, 1): 4b + 1 + 1 = 4b + 2.<br>
+        Решаем: <code>4b + 2 = 10</code> → <code>4b = 8</code> → <b>b = 2</b>.</p>
+      </details>
+
+    </section>
+
+
+      <p>У исполнителя две команды, которым присвоены номера:<br>
+      <b>1. Прибавь 1</b><br>
+      <b>2. Умножь на 2</b></p>
+      <p id="task-text">Какое число получится из числа <b>3</b> после выполнения программы <b>21121</b>?</p>
+      <p>Решено верно: <span id="score">0</span> из 10</p>
+      <progress id="progress-bar" value="0" max="10"></progress>
+
+      <p>
+        <label for="answer">Твой ответ (итоговое число):</label>
+        <input id="answer" name="answer" type="text" placeholder="Введи число">
+      </p>
+
+      <button id="check-btn" type="button">Проверить ответ</button>
+      <button id="next-btn" type="button">Следующий пример</button>
+      <p id="result-text"></p>
+
+      <details>
+        <summary>Как решать такие задачи?</summary>
+        <p>Выполняй команды строго по очереди слева направо. Например, для числа 3 и программы <b>21121</b>: 3 × 2 = 6, затем 6 + 1 = 7, затем 7 + 1 = 8, затем 8 × 2 = 16, и 16 + 1 = <b>17</b>.</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="js/algoritm.js"></script>
+</body>
+</html>

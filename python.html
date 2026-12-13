@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анализ программ — Тренажёр ВПР</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">← Все темы</a>
+    <h1>Анализ программ на Python</h1>
+  </header>
+
+  <main class="dashboard">
+    <aside class="sidebar">
+      <h3>Разделы ВПР</h3>
+            <ul>
+        <li><a href="systems.html">1. Системы счисления</a></li>
+        <li><a href="arifm.html">2. Арифметика</a></li>
+        <li><a href="logic.html">3. Логика</a></li>
+        <li><a href="aigoritm.html">4. Алгоритмы</a></li>
+        <li><a href="python.html" class="active">5. Анализ программ</a></li>
+      </ul>
+
+    </aside>
+
+        <section aria-labelledby="exercise-title">
+      <h2 id="exercise-title">Что выведет программа?</h2>
+
+      <p>
+        <label for="task-type">Вид задания:</label>
+        <select id="task-type">
+          <option value="if_else">1. Условия</option>
+          <option value="loop_for">2. Цикл for</option>
+          <option value="while_div">3. Цикл while, остаток % и деление //</option>
+        </select>
+      </p>
+
+      <p>Прочитай код и запиши, что появится на экране:</p>
+      
+      <pre id="code-box" style="background: #0b1018; padding: 15px; border-radius: 8px; border: 1px solid #334155; font-family: Consolas, monospace; color: #38bdf8;">a = 5
+b = 3
+if a > b:
+    print(a + b * 2)
+else:
+    print(a - b)</pre>
+
+      <p>Решено верно: <span id="score">0</span> из 10</p>
+      <progress id="progress-bar" value="0" max="10"></progress>
+
+      <p>
+        <label for="answer">Вывод программы:</label>
+        <input id="answer" name="answer" type="text" placeholder="Введи ответ">
+      </p>
+
+      <button id="check-btn" type="button">Проверить ответ</button>
+      <button id="next-btn" type="button">Следующий пример</button>
+      <p id="result-text"></p>
+
+            <details>
+        <summary>Полная шпаргалка по Python для ВПР</summary>
+
+        <h4>1. Арифметические операции</h4>
+        <ul>
+          <li><code>/</code> — обычное деление (<code>7 / 2 = 3.5</code>)</li>
+          <li><code>//</code> — деление <b>нацело</b>, дробная часть отбрасывается (<code>17 // 5 = 3</code>)</li>
+          <li><code>%</code> — <b>остаток</b> от деления (<code>17 % 5 = 2</code>; если <code>x % 2 == 0</code>, то число чётное)</li>
+          <li><code>**</code> — возведение в степень (<code>2 ** 3 = 8</code>)</li>
+        </ul>
+
+        <h4>2. Условия и логические связки</h4>
+        <ul>
+          <li><code>==</code> — проверка на равенство (не путать с присваиванием <code>=</code>)</li>
+          <li><code>!=</code> — не равно</li>
+          <li><code>and</code> — логическое <b>И</b> (оба условия должны быть верны)</li>
+          <li><code>or</code> — логическое <b>ИЛИ</b> (достаточно, чтобы было верно хотя бы одно)</li>
+        </ul>
+
+        <h4>3. Циклы for и while</h4>
+        <ul>
+          <li><code>range(1, 5)</code> перебирает числа <code>1, 2, 3, 4</code> — <b>правая граница никогда не включается!</b></li>
+          <li>В цикле <code>while условие:</code> код внутри повторяется до тех пор, пока условие истинно.</li>
+        </ul>
+      </details>
+
+    </section>
+
+  </main>
+
+  <script src="js/python.js"></script>
+</body>
+</html>
